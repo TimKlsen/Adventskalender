@@ -24,14 +24,6 @@ Ein weihnachtlicher Adventskalender für das Handy – eine einzige Datei, kein 
 
 Die Verteilung auf die Tage wirkt zufällig, ist aber über einen festen Seed (`2026`) fest vorgegeben. Jeder sieht dadurch dasselbe, und Neuladen oder Löschen des Browserspeichers ändert nichts.
 
-## 🚀 Auf GitHub Pages veröffentlichen
-
-1. Neues Repository auf GitHub anlegen, z. B. `adventskalender`
-2. `index.html` und `README.md` hochladen (**Add file → Upload files**)
-3. **Settings → Pages**: Bei *Branch* `main` und `/ (root)` auswählen, speichern
-4. Nach 1–2 Minuten ist der Kalender erreichbar unter:
-   `https://DEIN-NAME.github.io/adventskalender/`
-
 Den Link kann man auf dem Handy zum Startbildschirm hinzufügen, dann fühlt er sich wie eine App an.
 
 ## 🧪 Testen
