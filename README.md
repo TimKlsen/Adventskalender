@@ -1,4 +1,3 @@
-
 # 🎄 Digitaler Adventskalender 2026
 
 Ein weihnachtlicher Adventskalender für das Handy – eine einzige Datei, kein Build, keine Abhängigkeiten.
@@ -37,7 +36,7 @@ Den Link kann man auf dem Handy zum Startbildschirm hinzufügen, dann fühlt er 
 
 ## 🧪 Testen
 
-Vor dem 1. Dezember lässt sich ein beliebiger Tag simulieren, indem man einen Parameter an die Adresse hängt:
+Nur vor dem 1. Dezember 2026 (danach ist der Testmodus automatisch gesperrt) lässt sich ein beliebiger Tag simulieren, indem man einen Parameter an die Adresse hängt:
 
 | Adresse | Wirkung |
 |---|---|
