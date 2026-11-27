@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#3a2230">
 <title>Adventskalender 2026</title>
 <link rel="manifest" href="manifest.json">
@@ -110,14 +112,16 @@ for(let d=1;d<=24;d++){ZUSATZ[d]=SPECIAL.includes(d)?"special":pool[k++]}
 /* ===== Datum (Testmodus: ?tag=5 – ?reset=1 löscht Speicher) ===== */
 const START = new Date(2026,11,1);
 const qs = new URLSearchParams(location.search);
-const offset = qs.get("tag") ? new Date(2026,11,+qs.get("tag"),12).getTime()-Date.now() : 0;
+const TEST_OK = Date.now() < START.getTime(); /* Testmodus nur VOR dem 01.12.2026 */
+const tagN = parseInt(qs.get("tag"),10);
+const offset = TEST_OK && tagN>=1 && tagN<=31 ? new Date(2026,11,tagN,12).getTime()-Date.now() : 0;
 const now = () => new Date(Date.now()+offset);
 function today(){const n=now(); if(n<START) return 0;
  return Math.min(24, n.getFullYear()>2026?24:n.getDate());}
 
 /* ===== Speicher ===== */
 let S={};
-try{ if(qs.get("reset")) localStorage.removeItem("advent26"); S=JSON.parse(localStorage.getItem("advent26")||"{}"); }catch(e){}
+try{ if(TEST_OK&&qs.get("reset")) localStorage.removeItem("advent26"); S=JSON.parse(localStorage.getItem("advent26")||"{}"); if(!S||typeof S!=="object"||Array.isArray(S))S={}; }catch(e){S={}}
 const save=()=>{try{localStorage.setItem("advent26",JSON.stringify(S))}catch(e){}};
 
 /* ===== Countdown ===== */
@@ -177,7 +181,7 @@ function openDoor(d){
  if(gb)gb.onclick=()=>{s.gift=true;save();document.getElementById("zbox").innerHTML=resHTML(z)};
  document.getElementById("cl").onclick=()=>{ov.classList.remove("on");render()};
  const nx=document.getElementById("nx");
- if(d===24||today()>=24&&d===24){nx.innerHTML="🎄 Frohe Weihnachten! 🎄"}
+ if(today()>=24){nx.innerHTML="🎄 Frohe Weihnachten! 🎄"}
  else{
   nx.innerHTML=`Nächstes Törchen in:<div class="cd" id="cd2"></div>`;
   runCd("cd2",new Date(2026,11,today()+1),()=>{ov.classList.remove("on");render()});
