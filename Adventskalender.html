@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a2230">
+<title>Adventskalender 2026</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:Georgia,'Times New Roman',serif;color:#fff4e6;
+background:radial-gradient(ellipse at 50% 0%,#7a4a3a 0%,#4a2a35 45%,#2c1b2b 100%) fixed;
+padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 24px);overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.f{position:absolute;top:-10px;color:#fff;opacity:.55;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(20px)}}
+main{position:relative;z-index:1;max-width:460px;margin:0 auto;text-align:center}
+h1{font-size:1.9rem;margin:22px 0 4px;font-weight:normal;letter-spacing:.04em}
+.sub{opacity:.75;margin:0 0 18px;font-size:.95rem}
+.cd{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.cd div{background:rgba(255,244,230,.1);border:1px solid rgba(255,220,170,.25);border-radius:14px;padding:10px 0;width:72px}
+.cd b{display:block;font-size:1.6rem;font-weight:normal}
+.cd span{font-size:.7rem;opacity:.7;text-transform:uppercase;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.door{aspect-ratio:1;border:0;border-radius:14px;font:inherit;font-size:1.35rem;color:#fff4e6;
+background:linear-gradient(145deg,#a8433f,#7d2a35);box-shadow:0 3px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2);position:relative}
+.door.locked{background:rgba(255,244,230,.08);color:rgba(255,244,230,.4);box-shadow:none}
+.door.today{outline:2px solid #ffd58a;animation:pulse 2s infinite}
+.door.open{background:linear-gradient(145deg,#c89b5a,#9c7236)}
+.door.open::after{content:"✓";position:absolute;right:6px;bottom:2px;font-size:.7rem}
+@keyframes pulse{50%{box-shadow:0 0 16px #ffd58a99}}
+.btn{border:0;border-radius:30px;padding:14px 26px;font:inherit;font-size:1.05rem;color:#3a2230;background:linear-gradient(#ffe2a8,#f0bb62);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.ov{position:fixed;inset:0;z-index:5;background:rgba(30,15,25,.85);display:none;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 16px) 14px 30px}
+.ov.on{display:block}
+.card{max-width:460px;margin:0 auto;background:linear-gradient(#5b3340,#43262f);border:1px solid rgba(255,220,170,.35);border-radius:20px;padding:22px 18px;animation:pop .4s}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.card h2{margin:0 0 10px;font-weight:normal;color:#ffd58a}
+.txt{font-size:1.12rem;line-height:1.55;font-style:italic;white-space:pre-line;margin:12px 0}
+.zus{margin-top:18px;padding-top:14px;border-top:1px dashed rgba(255,220,170,.4)}
+.zus small{display:block;opacity:.8;margin-bottom:10px;letter-spacing:.06em}
+.gift{font-size:3.2rem;background:none;border:0;animation:wob 1.6s infinite}
+@keyframes wob{10%,30%{transform:rotate(-10deg)}20%,40%{transform:rotate(10deg)}50%{transform:none}}
+.res{font-size:1.4rem;color:#ffd58a;animation:pop .5s}
+.res .q{font-size:3.4rem;display:block}
+.next{margin-top:20px;padding-top:12px;border-top:1px solid rgba(255,220,170,.25);font-size:.9rem;opacity:.9}
+.next .cd div{width:60px;padding:6px 0}.next .cd b{font-size:1.2rem}
+.x{margin-top:18px;background:none;border:1px solid rgba(255,244,230,.4);color:#fff4e6;border-radius:20px;padding:8px 20px;font:inherit}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<main>
+  <h1>🎄 Adventskalender 🎄</h1>
+  <p class="sub" id="sub"></p>
+  <div id="view"></div>
+</main>
+<div class="ov" id="ov"><div class="card" id="card"></div></div>
+
+<script>
+/* ===== Inhalte: 24 Sprüche/Gedichte ===== */
+const TEXTE = [
+"Jeder Weg beginnt mit dem ersten Schritt. Heute ist dein erster – mach ihn mit einem Lächeln. ✨",
+"Der erste Schnee fällt leis und sacht,\nhat sich auf Dächer und Wald gemacht.\nEin Licht brennt warm im Fensterbogen –\ndie Weihnachtszeit ist eingezogen.",
+"Du bist stärker, als du denkst, und weiter, als du glaubst. Weiter so! 💪",
+"Ein Lichtlein brennt, ein Lichtlein schwebt,\ndie Stube duftet, die Seele lebt.\nVon Zimt und Apfel zieht ein Duft –\nWeihnachten liegt in der Luft.",
+"Kleine Schritte zählen genauso wie große. Hauptsache, du bleibst in Bewegung.",
+"Am Nikolaustag, ganz früh am Morgen,\nverschwinden bei dir alle Sorgen.\nDie Stiefel blank, der Sack ist schwer –\nschau, was heut' wohl drinnen wär'! 🎅",
+"Mach dir keinen Druck – du musst nicht perfekt sein, nur echt.",
+"Der Wind pfeift kalt um jedes Haus,\ndoch drinnen sieht es herrlich aus:\nEin Tee, ein Buch, ein Kerzenschein –\nso kann der Winter schön sein.",
+"Was du heute tust, kann dein Morgen verändern. Fang einfach an.",
+"Sterne funkeln hoch am Himmelszelt,\nals wär's ein Lichtermeer der Welt.\nSie flüstern leise, still und sacht:\nDu bist ein Licht in dunkler Nacht. ⭐",
+"Auch graue Tage gehen vorbei. Hinter jeder Wolke scheint die Sonne weiter.",
+"Plätzchen backen, Mehl im Haar,\nlachen, wie es früher war.\nDer Ofen glüht, der Teig geht auf –\nein süßer Duft nimmt seinen Lauf. 🍪",
+"Glaub an dich! Du hast schon so viel geschafft – das hier schaffst du auch.",
+"Schneeflocken tanzen, weiß und rein,\nkeine gleicht der andren – nein!\nSo bist auch du, ganz einzigartig:\nwunderbar und liebenswert. ❄️",
+"Dankbarkeit macht aus wenig genug. Wofür bist du heute dankbar?",
+"Der Tannenbaum steht still im Raum,\ngeschmückt mit Kugeln, grün wie ein Traum.\nDie Lichter strahlen, golden und klar –\nes ist bald Weihnachten, wunderbar!",
+"Mut heißt nicht, keine Angst zu haben – sondern es trotzdem zu tun.",
+"Der Mond schaut still in unser Haus,\nstreut Silber auf den Garten aus.\nEin Stern fällt leis' vom Himmel her –\nund wünscht dir Glück, und das nicht schwer. 🌙",
+"Lächle – es ist das Geschenk, das dich nichts kostet und andere reich macht.",
+"Ein Becher Kakao, ein Plätzchen dazu,\ndie Decke gekuschelt, das Herz in Ruh.\nDraußen fällt Schnee in der Dunkelheit –\ndrinnen herrscht Wärme und Gemütlichkeit. ☕",
+"Du musst nicht alles heute schaffen. Atme tief durch – der Rest hat Zeit.",
+"Bald, bald ist es so weit,\ndie Vorfreude schmückt jede Zeit.\nNoch ein paar Tage, dann ist's soweit –\nhalt durch, es ist nicht mehr weit! 🔔",
+"Die besten Dinge im Leben sind keine Dinge: Zeit, Liebe, Lachen, Menschen.",
+"Stille Nacht, in der Ruh' des Winters weht\nein Hauch von Frieden, der durchs Land geht.\nDie Sterne leuchten, hell und klar –\nheut' ist der Tag, das Weihnachtswunder ist da! 🎁"
+];
+const GESCHENKE = [
+ ...Array(5).fill("🍫 Kinder Cards"),
+ ...Array(4).fill("🍪 3 Lotus Kekse"),
+ ...Array(10).fill("🤍 Weiße Duplo")
+];
+const SPECIAL = [6,24];
+
+/* ===== Feste, zufällig wirkende Zuteilung (Seed = jeder Besucher sieht dasselbe) ===== */
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rand = rng(2026);
+const pool = [...GESCHENKE,"none","none","none"];
+for(let i=pool.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+const ZUSATZ = {};
+let k=0;
+for(let d=1;d<=24;d++){ZUSATZ[d]=SPECIAL.includes(d)?"special":pool[k++]}
+
+/* ===== Datum (Testmodus: ?tag=5 – ?reset=1 löscht Speicher) ===== */
+const START = new Date(2026,11,1);
+const qs = new URLSearchParams(location.search);
+const offset = qs.get("tag") ? new Date(2026,11,+qs.get("tag"),12).getTime()-Date.now() : 0;
+const now = () => new Date(Date.now()+offset);
+function today(){const n=now(); if(n<START) return 0;
+ return Math.min(24, n.getFullYear()>2026?24:n.getDate());}
+
+/* ===== Speicher ===== */
+let S={};
+try{ if(qs.get("reset")) localStorage.removeItem("advent26"); S=JSON.parse(localStorage.getItem("advent26")||"{}"); }catch(e){}
+const save=()=>{try{localStorage.setItem("advent26",JSON.stringify(S))}catch(e){}};
+
+/* ===== Countdown ===== */
+function cdHTML(ms){
+ const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+ return [[d,"Tage"],[h,"Std"],[m,"Min"],[sec,"Sek"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+}
+let tick=null;
+function runCd(id,target,done){
+ clearInterval(tick);
+ const f=()=>{const el=document.getElementById(id);if(!el)return;const ms=target-now();
+  if(ms<=0){clearInterval(tick);done();return}el.innerHTML=cdHTML(ms)};
+ f();tick=setInterval(f,1000);
+}
+
+/* ===== Ansicht ===== */
+const view=document.getElementById("view"),sub=document.getElementById("sub");
+function render(){
+ const t=today();
+ if(t===0){
+  sub.textContent="Am 1. Dezember geht es los!";
+  view.innerHTML=`<p>Noch…</p><div class="cd" id="cd"></div><p style="font-size:3rem;margin:20px 0">🎁</p><p>…bis sich das erste Törchen öffnet.</p>`;
+  runCd("cd",START,render);return;
+ }
+ sub.textContent=t<24?`Heute ist Törchen ${t} 🌟`:"Frohe Weihnachten! 🎄";
+ let h=`<div class="grid">`;
+ for(let d=1;d<=24;d++){
+  const c=["door",d>t?"locked":"",d===t?"today":"",S[d]?"open":""].join(" ");
+  h+=`<button class="${c}" data-d="${d}">${d>t?"🔒":d}</button>`;
+ }
+ view.innerHTML=h+`</div>`;
+ view.querySelectorAll(".door").forEach(b=>b.onclick=()=>{
+  const d=+b.dataset.d; if(d>today())return; openDoor(d);
+ });
+ const cur=today();
+ clearInterval(tick);
+ if(cur<24) tick=setInterval(()=>{ if(today()!==cur) render() },5000);
+}
+
+function openDoor(d){
+ const s=S[d]||(S[d]={opened:true,gift:false}); save();
+ const ov=document.getElementById("ov"),card=document.getElementById("card");
+ const z=ZUSATZ[d];
+ let h=`<h2>Törchen ${d}</h2><div class="txt">${TEXTE[d-1]}</div>`;
+ h+=`<div class="zus"><small>🎀 DEIN ZUSATZ</small><div id="zbox">`;
+ if(z==="none"){
+  h+=`<div>Heute gibt es keinen Zusatz – genieße den Tag! ✨</div>`;
+ }else if(s.gift){
+  h+=resHTML(z);
+ }else{
+  h+=`<button class="gift" id="gb" aria-label="Geschenk öffnen">🎁</button><div style="opacity:.7;font-size:.85rem">Tippe auf das Geschenk</div>`;
+ }
+ h+=`</div></div>`;
+ h+=`<div class="next" id="nx"></div><button class="x" id="cl">Schließen</button>`;
+ card.innerHTML=h; ov.classList.add("on"); ov.scrollTop=0;
+ const gb=document.getElementById("gb");
+ if(gb)gb.onclick=()=>{s.gift=true;save();document.getElementById("zbox").innerHTML=resHTML(z)};
+ document.getElementById("cl").onclick=()=>{ov.classList.remove("on");render()};
+ const nx=document.getElementById("nx");
+ if(d===24||today()>=24&&d===24){nx.innerHTML="🎄 Frohe Weihnachten! 🎄"}
+ else{
+  nx.innerHTML=`Nächstes Törchen in:<div class="cd" id="cd2"></div>`;
+  runCd("cd2",new Date(2026,11,today()+1),()=>{ov.classList.remove("on");render()});
+ }
+}
+function resHTML(z){
+ return z==="special"?`<div class="res"><span class="q">❓</span>Sonderaktion!<br><small>Lass dich überraschen…</small></div>`
+  :`<div class="res">${z}</div>`;
+}
+
+/* ===== Schnee ===== */
+const sn=document.getElementById("snow");
+for(let i=0;i<28;i++){const e=document.createElement("div");e.className="f";e.textContent="❄";
+ e.style.left=Math.random()*100+"%";e.style.fontSize=(8+Math.random()*12)+"px";
+ e.style.animationDuration=(8+Math.random()*12)+"s";e.style.animationDelay=(-Math.random()*15)+"s";sn.appendChild(e)}
+
+render();
+</script>
+</body>
+</html>
